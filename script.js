@@ -82,6 +82,29 @@ document.querySelectorAll('.documentary-video-card .documentary-play').forEach(b
   });
 });
 
+// Play the first vertical YouTube Short inside its own 9:16 card.
+document.querySelectorAll('.vertical-video-card .vertical-video-play').forEach(button => {
+  button.addEventListener('click', () => {
+    const card = button.closest('.vertical-video-card');
+    if (!card || card.querySelector('iframe')) return;
+
+    const videoId = card.dataset.youtubeId;
+    const frame = document.createElement('iframe');
+    frame.className = 'vertical-video-embed';
+    frame.src = `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
+    frame.title = 'Vertical YouTube Short';
+    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+
+    card.classList.add('is-playing');
+    card.querySelector('.vertical-project-placeholder')?.remove();
+    button.remove();
+    card.appendChild(frame);
+  });
+});
+
 // Generate a tiny UI-style click only after an actual control interaction.
 let clickAudioContext;
 document.addEventListener('click', event => {
